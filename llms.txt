@@ -8,7 +8,7 @@ Our services are built around a holistic wellness philosophy: bodywork, skincare
 
 - Address: 1202 Hixson Pike, Chattanooga, TN 37405
 - Phone (call or text): (423) 250-7243
-- Hours: Monday–Saturday 9am–7pm, Sunday 10am–7pm (by appointment only)
+- Hours: Monday–Sunday 9am–7pm (by appointment only)
 - Book online: https://mycalendoula.com/amber-and-sage-spa/book/
 - Same-day appointments: often available, especially mid-week. See live openings at https://amberandsagespa.com/#same-day or call/text (423) 250-7243.
 
@@ -16,6 +16,7 @@ Our services are built around a holistic wellness philosophy: bodywork, skincare
 
 - [Home](https://amberandsagespa.com/): Overview of Amber & Sage Spa, services, team, and location.
 - [All Services & Guides](https://amberandsagespa.com/services.html): Complete public directory of every service, decision guide, and educational resource we offer.
+- [Frequently Asked Questions](https://amberandsagespa.com/frequently-asked-questions.html): Direct answers on hours, location, booking, same-day appointments, facials, couples massage, waxing, gift cards, private events, and tipping.
 
 ## Decision guides
 
@@ -77,4 +78,5 @@ Our services are built around a holistic wellness philosophy: bodywork, skincare
 
 ## Optional
 
+- [Full text of our key pages](https://amberandsagespa.com/llms-full.txt): The same pages as plain text in one file.
 - [Sitemap](https://amberandsagespa.com/sitemap.xml): Full XML sitemap of all indexed pages.
