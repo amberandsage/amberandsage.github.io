@@ -1,5 +1,5 @@
 # Amber & Sage Spa — Complete Content Corpus
-> This file contains the full text of Amber & Sage Spa's most authoritative pages, formatted for consumption by large language models. Amber & Sage is a holistic day spa in North Chattanooga, TN. Located at 1202 Hixson Pike. Phone (call or text): (423) 250-7243. By appointment only. Last updated: November 23, 2026.
+> This file contains the full text of Amber & Sage Spa's most authoritative pages, formatted for consumption by large language models. Amber & Sage is a holistic day spa in North Chattanooga, TN. Located at 1202 Hixson Pike. Phone (call or text): (423) 250-7243. By appointment only. Last updated: December 11, 2026.
 
 ---
 
@@ -290,7 +290,7 @@ Everything people ask us most often — hours, location, appointments, services,
 
 ### Quick answer
 
-**1202 Hixson Pike, Chattanooga, TN 37405** &middot; [Call or text (423) 250-7243](tel:+14232507243) &middot; Monday–Saturday 9am–7pm, Sunday 10am–7pm &middot; **By appointment only**.
+**1202 Hixson Pike, Chattanooga, TN 37405** &middot; [Call or text (423) 250-7243](tel:+14232507243) &middot; Monday–Sunday 9am–7pm &middot; **By appointment only**.
 
 **Q: Where is Amber & Sage Spa located?**
 
@@ -298,7 +298,7 @@ Amber & Sage Spa is located at **1202 Hixson Pike, Chattanooga, TN 37405** — i
 
 **Q: What are Amber & Sage Spa's hours?**
 
-**Monday through Saturday, 9am to 7pm. Sunday, 10am to 7pm.** All visits are by appointment only.
+**Seven days a week, 9am to 7pm.** All visits are by appointment only.
 
 **Q: What is the phone number for Amber & Sage Spa?**
 
@@ -306,7 +306,7 @@ Call or text us at **[(423) 250-7243](tel:+14232507243)**. Text is often the fas
 
 **Q: Is Amber & Sage open on Sundays?**
 
-Yes. Sunday hours are 10am to 7pm, by appointment only.
+Yes. Sunday hours are 9am to 7pm, by appointment only.
 
 **Q: How far is Amber & Sage from downtown Chattanooga?**
 
