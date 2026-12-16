@@ -2420,6 +2420,16 @@
             .as-nav-logo span { white-space: nowrap; }
             @media (max-width: 400px) { .as-nav-logo span { font-size: 1.2rem; } .as-nav-logo img { height: 40px; } }
             @media (max-width: 360px) { .as-nav-quick { letter-spacing: 1px; margin-right: 10px; margin-left: 10px; } .as-nav-logo span { font-size: 1.05rem; } }
+            /* Calendoula promo bar on phones: above the sticky Book/Gift/Text bar instead of
+               pinned to the top. At the top it pads the page down after load, which Google
+               counts as layout shift (CLS). See the matching note in css/landing.css. */
+            @media (max-width: 880px) {
+                body:not(:has(.pp-welcome-fixed)) .cld-prb { top: auto !important; bottom: 65px; }
+                body:has(.cld-prb):not(:has(.pp-welcome-fixed)) {
+                    padding-top: 0 !important;
+                    padding-bottom: calc(65px + var(--cld-top-bars-height, 0px));
+                }
+            }
         </style>
         <script>
             // Decide quick-book vs full site before first paint (no flash).

@@ -348,3 +348,18 @@ p { margin: 0 0 1.1rem; }
     .lp-section { padding: 44px 18px; }
     .lp-btn-ghost { margin-left: 0; margin-top: 10px; display: inline-block; }
 }
+
+/* ---- Calendoula promo bar (phones) ----
+   Calendoula pins its promo bar to the top of the screen and pads the page down to
+   make room, so the whole page jumps a second or two after it loads. Google counts
+   that as layout shift (CLS) and flagged these pages on mobile (Dec 2026). On narrow
+   screens the bar sits at the bottom instead, so nothing on the page moves.
+   Left alone when Calendoula's returning-client bar is also showing (the two stack at
+   the top), and in browsers without :has(), which keep Calendoula's default. */
+@media (max-width: 880px) {
+    body:not(:has(.pp-welcome-fixed)) .cld-prb { top: auto !important; bottom: 0; }
+    body:has(.cld-prb):not(:has(.pp-welcome-fixed)) {
+        padding-top: 0 !important;
+        padding-bottom: var(--cld-top-bars-height, 0px);
+    }
+}
