@@ -134,26 +134,6 @@
             "priceRange": "$$",
             "currenciesAccepted": "USD",
             "paymentAccepted": "Cash, Credit Card, Debit Card",
-            "review": [
-                {
-                    "@type": "Review",
-                    "author": { "@type": "Person", "name": "Morgan K." },
-                    "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-                    "reviewBody": "Brandy was amazing! I had an hour deep tissue massage and left feeling extremely relaxed."
-                },
-                {
-                    "@type": "Review",
-                    "author": { "@type": "Person", "name": "Chelsea L." },
-                    "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-                    "reviewBody": "Amber + Sage is my favorite spa in all of Chattanooga! Carly has helped transform my super sensitive, acne-prone skin."
-                },
-                {
-                    "@type": "Review",
-                    "author": { "@type": "Person", "name": "Skeeter M." },
-                    "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-                    "reviewBody": "I have enjoyed two massages at the new Amber & Sage salon. Both were among the best I have ever experienced."
-                }
-            ],
             "hasOfferCatalog": {
                 "@type": "OfferCatalog",
                 "name": "Spa Services",
@@ -197,6 +177,9 @@
             },
             "openingHoursSpecification": [
                 { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "09:00", "closes": "19:00" }
+            ],
+            "specialOpeningHoursSpecification": [
+                { "@type": "OpeningHoursSpecification", "name": "Christmas Day", "validFrom": "2026-12-25", "validThrough": "2026-12-25", "opens": "00:00", "closes": "00:00" }
             ],
             "hasMap": "https://www.google.com/maps?cid=5335753234298280693",
             "sameAs": [
@@ -2420,6 +2403,16 @@
             .as-nav-logo span { white-space: nowrap; }
             @media (max-width: 400px) { .as-nav-logo span { font-size: 1.2rem; } .as-nav-logo img { height: 40px; } }
             @media (max-width: 360px) { .as-nav-quick { letter-spacing: 1px; margin-right: 10px; margin-left: 10px; } .as-nav-logo span { font-size: 1.05rem; } }
+            /* Calendoula promo bar on phones: above the sticky Book/Gift/Text bar instead of
+               pinned to the top. At the top it pads the page down after load, which Google
+               counts as layout shift (CLS). See the matching note in css/landing.css. */
+            @media (max-width: 880px) {
+                body:not(:has(.pp-welcome-fixed)) .cld-prb { top: auto !important; bottom: 65px; }
+                body:has(.cld-prb):not(:has(.pp-welcome-fixed)) {
+                    padding-top: 0 !important;
+                    padding-bottom: calc(65px + var(--cld-top-bars-height, 0px));
+                }
+            }
         </style>
         <script>
             // Decide quick-book vs full site before first paint (no flash).
@@ -2516,7 +2509,7 @@
                     <div class="asm-info">
                         <a href="https://www.google.com/search?q=amber+and+sage+spa#lrd=0x88605ffc8b114b0f:0x4a0c674beb7d9af5,1,,,," target="_blank" rel="noopener" style="border: 0;"><span class="asm-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>5-Star Google Reviews</a><br>
                         <a href="https://maps.app.goo.gl/nJQpYP1JWsEbEmgj7">1202 Hixson Pike, Chattanooga</a>
-                        <div class="asm-hours" data-calendoula-hours="block" data-title="" data-note="By appointment only"><!--calendoula-hours--><div class="pp-hours-block"><div class="pp-hours-week"><div class="pp-hours-row"><span class="pp-hours-days">Mon–Sun:</span> <span class="pp-hours-times">9am–7pm</span></div></div><div class="pp-hours-note">By appointment only</div></div><!--/calendoula-hours--></div>
+                        <div class="asm-hours" data-calendoula-hours="block" data-title="" data-note="By appointment only"><!--calendoula-hours--><div class="pp-hours-block"><div class="pp-hours-week"><div class="pp-hours-row"><span class="pp-hours-days">Mon–Sun:</span> <span class="pp-hours-times">9am–7pm</span></div></div><div class="pp-hours-special"><div class="pp-hours-row"><span class="pp-hours-days">Fri, Dec 25:</span> <span class="pp-hours-times">Closed (Christmas Day)</span></div></div><div class="pp-hours-note">By appointment only</div></div><!--/calendoula-hours--></div>
                     </div>
                     <button type="button" class="asm-full asm-go-full">View the full website &rarr;</button>
                 </div>
@@ -3252,6 +3245,7 @@
                         </div>
                     </li>
                 </ul>
+                <p style="text-align: center; margin-top: 28px;"><a href="frequently-asked-questions.html" style="color: var(--sage-deep); font-weight: 500; text-decoration: underline; text-underline-offset: 3px;">See all frequently asked questions</a></p>
             </div>
         </section>
 
@@ -3282,7 +3276,7 @@
                     <div class="as-location-item">
                         <div class="as-location-icon"><i class="fas fa-clock"></i></div>
                         <h4>Hours</h4>
-                        <div class="as-hours-list" data-calendoula-hours="block" data-title="" data-note="By appointment only"><!--calendoula-hours--><div class="pp-hours-block"><div class="pp-hours-week"><div class="pp-hours-row"><span class="pp-hours-days">Mon–Sun:</span> <span class="pp-hours-times">9am–7pm</span></div></div><div class="pp-hours-note">By appointment only</div></div><!--/calendoula-hours--></div>
+                        <div class="as-hours-list" data-calendoula-hours="block" data-title="" data-note="By appointment only"><!--calendoula-hours--><div class="pp-hours-block"><div class="pp-hours-week"><div class="pp-hours-row"><span class="pp-hours-days">Mon–Sun:</span> <span class="pp-hours-times">9am–7pm</span></div></div><div class="pp-hours-special"><div class="pp-hours-row"><span class="pp-hours-days">Fri, Dec 25:</span> <span class="pp-hours-times">Closed (Christmas Day)</span></div></div><div class="pp-hours-note">By appointment only</div></div><!--/calendoula-hours--></div>
                     </div>
                 </div>
                 <div class="as-map-wrap as-reveal">
