@@ -174,12 +174,25 @@
         .gc-sample-card img { display: block; width: 100%; height: auto; border-radius: 8px; }
         .gc-sample-card span {
             position: absolute;
+            left: 50%;
             transform: translateY(-100%);
             font-family: 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive;
-            font-size: 2.9cqw;
+            font-size: 2.5cqw;
             line-height: 1;
             white-space: nowrap;
             color: #1F3A6E;
+        }
+        .gc-photo { position: relative; }
+        .gc-photo img { display: block; width: 100%; height: auto; border-radius: 8px; }
+        .gc-ring {
+            position: absolute;
+            left: 82.8%;
+            top: 61.2%;
+            width: 9.6%;
+            height: 27.8%;
+            border: 3px solid #FFC93C;
+            border-radius: 6px;
+            box-shadow: 0 0 0 2px rgba(0,0,0,0.55);
         }
         .gc-sample figcaption { margin-top: 10px; font-size: 0.86rem; color: var(--warm-gray); }
 
@@ -201,7 +214,8 @@
             .gc-steps > li { padding-left: 50px; }
             .gc-note { margin-left: 0; }
             .gc-hero .lp-btn-ghost { margin-left: 0; }
-            .gc-sample { margin-left: -50px; }
+            /* full width on phones, sitting over the line that joins the steps */
+            .gc-sample { margin-left: -50px; position: relative; z-index: 1; background: var(--warm-white); }
         }
     </style>
 
@@ -346,7 +360,7 @@
         <div class="gc-about">
             <span class="num">Option 2</span>
             <h2>Buy online, pick up a card at our door</h2>
-            <p>Pay online, then take a blank card from the self-serve box outside our front entrance and fill it in. The box is there 24/7, even when we're closed.</p>
+            <p>Pay online, then take a blank card from the gift card box on our front window and fill it in. It's outside, so you can stop by 24/7, even when we're closed.</p>
             <a href="https://mycalendoula.com/amber-and-sage-spa/giftcards/" onclick="return !window.BookingWidget;" data-gift-card class="lp-btn">Buy a Gift Card Online</a>
             <p class="more"><a href="https://www.google.com/maps/search/?api=1&amp;query=Amber+%26+Sage+Spa+1202+Hixson+Pike+Chattanooga+TN+37405" target="_blank" rel="noopener">Get directions to the box</a></p>
         </div>
@@ -379,26 +393,33 @@
                 </li>
                 <li>
                     <strong>Pick up a blank card, any time</strong>
-                    <p>Come to 1202 Hixson Pike and take a card from the gift card box outside the front entrance. Bring a pen and have the email open on your phone.</p>
+                    <p>Come to 1202 Hixson Pike and look for <b>Gift Cards</b> on the window to the left of the front door. The arrow points to the box, right beside our menus. Bring a pen and have the email open on your phone.</p>
+                    <figure class="gc-sample">
+                        <div class="gc-photo">
+                            <img src="assets/img/webp/gift-card-box.webp" width="690" height="425" loading="lazy" alt="Our front window with large white Gift Cards lettering and an arrow pointing down to two clear holders beside the door. The gift card box is the one on the right.">
+                            <span class="gc-ring" aria-hidden="true"></span>
+                        </div>
+                        <figcaption>The gift card box is outlined, to the right of the menus.</figcaption>
+                    </figure>
                 </li>
                 <li>
                     <strong>Fill in the card</strong>
-                    <p>Write their name, your name, the amount, and the purchase date. On the <b>ID</b> line, copy the gift card number from your email.</p>
+                    <p>Write their name, your name, the amount, and the date you bought it. On the <b>Card No.</b> line, copy the gift card number from your email.</p>
                     <figure class="gc-sample">
                         <div class="gc-sample-card">
-                            <img src="assets/img/webp/physical-gift-card.webp" width="1200" height="534" loading="lazy" alt="A printed Amber &amp; Sage gift card with lines for recipient, from, amount, purchase date and ID.">
-                            <span style="left:51%; top:14.6%;" aria-hidden="true">Jamie Smith</span>
-                            <span style="left:46%; top:25.7%;" aria-hidden="true">Alex</span>
-                            <span style="left:51%; top:36.8%;" aria-hidden="true">100</span>
-                            <span style="left:58%; top:47.9%;" aria-hidden="true">12/20/26</span>
-                            <span style="left:45.2%; top:58.9%;" aria-hidden="true">your card number</span>
+                            <img src="assets/img/webp/printed-gift-card.webp" width="1200" height="600" loading="lazy" alt="Our printed gift card, filled in with a name on the To and From lines, the amount, the purchase date, and the card number.">
+                            <span style="top:38.2%;" aria-hidden="true">Jamie Smith</span>
+                            <span style="top:44.3%;" aria-hidden="true">Alex</span>
+                            <span style="top:50%;" aria-hidden="true">$100</span>
+                            <span style="top:56.3%;" aria-hidden="true">December 20, 2026</span>
+                            <span style="top:62.1%;" aria-hidden="true">the number from your email</span>
                         </div>
                         <figcaption>A filled-in example.</figcaption>
                     </figure>
                 </li>
             </ol>
             <div class="gc-note">
-                <p><strong>Double-check the number on the ID line.</strong> The printed card has no value by itself. That number is what links it to the gift card you bought.</p>
+                <p><strong>Double-check the Card No. line.</strong> The printed card has no value by itself. That number is what links it to the gift card you bought.</p>
             </div>
         </div>
     </div>
