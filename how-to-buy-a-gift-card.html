@@ -40,57 +40,56 @@
     <link rel="stylesheet" href="css/landing.css" />
 
     <style>
-        html { scroll-padding-top: 40px; } /* sections add their own top padding */
+        html { scroll-padding-top: 100px; }
 
-        .short-answer {
-            max-width: 780px;
-            margin: 0;
-            font-size: 1.12rem !important;
-            line-height: 1.75;
+        /* ----- Five ways, collapsed ----- */
+        .gc-ways { max-width: 980px; margin: 0 auto; padding: 56px 22px 8px; }
+        .gc-ways h2 { margin: 0 0 6px; }
+        .gc-ways-intro { margin-bottom: 24px; color: var(--warm-gray); }
+        .gc-option {
+            margin-bottom: 12px;
+            background: var(--warm-white);
+            border: 1px solid var(--cream-dark);
+            border-radius: 10px;
         }
-
-        /* ----- Comparison table ----- */
-        .gc-choose { width: 100%; margin-top: 24px; border-collapse: collapse; text-align: left; }
-        .gc-choose thead th { padding: 0 18px 10px 12px; font-size: 0.86rem; font-weight: 500; color: var(--warm-gray); }
-        .gc-choose tbody th, .gc-choose td { padding: 18px 18px 18px 12px; vertical-align: baseline; }
-        .gc-choose tbody tr { border-top: 1px solid var(--cream-dark); }
-        .gc-choose tbody tr:last-child { border-bottom: 1px solid var(--cream-dark); }
-        .gc-choose tbody th { position: relative; padding-left: 50px; width: 40%; }
-        .gc-choose .n {
-            position: absolute;
-            left: 12px;
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.5rem;
-            font-weight: 400;
-            line-height: 1.1;
-            color: var(--terracotta);
-        }
-        .gc-choose a {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.3rem;
-            font-weight: 600;
-            line-height: 1.25;
-            text-underline-offset: 4px;
-        }
-        .gc-choose td { font-size: 0.95rem; line-height: 1.5; color: var(--warm-gray); }
-
-        /* ----- One option ----- */
-        .gc-options { background: var(--warm-white); border-top: 1px solid var(--cream-dark); }
-        .gc-option { border-bottom: 1px solid var(--cream-dark); }
-        .gc-option-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 64px 22px;
+        .gc-option[open] { border-color: var(--sage-light); }
+        .gc-option summary {
             display: grid;
-            grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-            gap: 30px 64px;
+            grid-template-columns: 2rem 1fr 1.6rem;
+            gap: 0 14px;
+            align-items: center;
+            padding: 20px 24px;
+            cursor: pointer;
+            list-style: none;
+            border-radius: 10px;
+        }
+        .gc-option summary::-webkit-details-marker { display: none; }
+        .gc-option summary:hover { background: var(--cream); }
+        .gc-option summary:focus-visible { outline: 2px solid var(--sage-deep); outline-offset: 2px; }
+        .gc-option summary::after {
+            content: '+';
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.9rem;
+            line-height: 1;
+            text-align: center;
+            color: var(--terracotta);
+            transition: transform 0.25s;
+        }
+        .gc-option[open] summary::after { transform: rotate(45deg); }
+        .gc-option .n { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.9rem; line-height: 1; color: var(--terracotta); }
+        .gc-option h3 { margin: 0; font-size: 1.5rem; line-height: 1.25; color: var(--sage-deep); }
+        .gc-meta { display: block; margin-top: 3px; font-size: 0.93rem; line-height: 1.5; color: var(--warm-gray); }
+
+        .gc-option-inner {
+            padding: 26px 24px 30px;
+            border-top: 1px solid var(--cream-dark);
+            display: grid;
+            grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+            gap: 26px 40px;
             align-items: start;
         }
-        .gc-about { position: sticky; top: 100px; }
-        .gc-about .num { display: block; margin-bottom: 8px; font-size: 0.92rem; font-weight: 500; color: var(--terracotta); }
-        .gc-about h2 { margin: 0 0 14px; font-size: clamp(1.75rem, 3vw, 2.2rem); text-wrap: balance; }
         .gc-about p { color: var(--warm-gray); }
-        .gc-about .lp-btn { margin-top: 8px; }
+        .gc-about .lp-btn { margin-top: 8px; padding: 14px 22px; letter-spacing: 0.1em; text-align: center; }
         .gc-about .more { margin: 16px 0 0; font-size: 0.92rem; }
 
         .gc-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
@@ -191,24 +190,20 @@
         .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
         .gc-hero h1 { text-wrap: balance; }
-        .gc-hero .lp-btn-ghost { margin-left: 10px; }
 
         @media (max-width: 860px) {
-            .gc-option-inner { grid-template-columns: minmax(0, 1fr); padding: 48px 18px; }
-            .gc-about { position: static; }
+            .gc-option-inner { grid-template-columns: minmax(0, 1fr); }
         }
         @media (max-width: 760px) {
-            html { scroll-padding-top: 128px; } /* the sticky nav wraps to three rows here */
-            .gc-choose thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-            .gc-choose, .gc-choose tbody, .gc-choose tbody tr, .gc-choose tbody th, .gc-choose td { display: block; width: auto; }
-            .gc-choose tbody tr { padding: 16px 0; }
-            .gc-choose tbody th, .gc-choose td { padding: 0 0 4px 38px; }
-            .gc-choose .n { left: 4px; }
+            html { scroll-padding-top: 170px; } /* the sticky nav wraps to three rows here */
         }
         @media (max-width: 640px) {
+            .gc-ways { padding: 40px 14px 4px; }
+            .gc-option summary { padding: 16px 16px; gap: 0 10px; grid-template-columns: 1.5rem 1fr 1.4rem; }
+            .gc-option h3 { font-size: 1.32rem; }
+            .gc-option-inner { padding: 22px 16px 24px; }
             .gc-steps > li { padding-left: 50px; }
             .gc-note { margin-left: 0; }
-            .gc-hero .lp-btn-ghost { margin-left: 0; }
             /* full width on phones, sitting over the line that joins the steps */
             .gc-sample { margin-left: -50px; position: relative; z-index: 1; background: var(--warm-white); }
         }
@@ -627,36 +622,23 @@
         <span class="lp-hero-eyebrow">Amber &amp; Sage Spa, Chattanooga</span>
         <h1>How to Buy a Spa <em>Gift Card</em></h1>
         <div class="lp-line"></div>
-        <p>Buy one in person, pick one up at our door any hour, print it at home, or have us text or email it for you. Here are all five ways, step by step.</p>
+        <p class="short-answer">Buy an Amber &amp; Sage Spa gift card online, and we'll text or email it right away or on a date you choose. You can also print it yourself, pick up a printed card at our door 24/7, or buy one in person.</p>
         <a href="https://mycalendoula.com/amber-and-sage-spa/giftcards/" onclick="return !window.BookingWidget;" data-gift-card class="lp-btn">Buy a Gift Card Online</a>
-        <a href="#choose" class="lp-btn lp-btn-ghost">See the Five Ways</a>
     </div>
 </header>
 
-<section class="lp-section wide" id="choose">
-    <p class="short-answer"><strong>The short answer:</strong> buy an Amber &amp; Sage Spa gift card online any time, and we'll text or email it right away or on a date you choose. You can also print it yourself, pick up a printed card from the box on our front window 24/7, or book a free 10-minute retail appointment to buy one in person at 1202 Hixson Pike, Chattanooga. Gift cards are valid for 5 years on any service or product.</p>
-
+<section class="gc-ways" id="choose">
     <h2>Five ways to buy a gift card</h2>
-    <table class="gc-choose">
-        <thead><tr><th scope="col">How you buy it</th><th scope="col">What they get</th><th scope="col">When it's ready</th></tr></thead>
-        <tbody>
-            <tr><th scope="row"><span class="n">1</span><a href="#in-person">Buy one in person</a></th><td>A physical card from our front desk</td><td>At the appointment time you book</td></tr>
-            <tr><th scope="row"><span class="n">2</span><a href="#pick-up">Buy online, pick up a card at our door</a></th><td>A physical card you fill in by hand</td><td>Any time, 24/7</td></tr>
-            <tr><th scope="row"><span class="n">3</span><a href="#print-or-forward">Buy online, print or forward it yourself</a></th><td>A PDF, on paper or on their phone</td><td>Right away</td></tr>
-            <tr><th scope="row"><span class="n">4</span><a href="#send-now">Buy online, we send it now</a></th><td>A text, an email, or both, from us</td><td>Right away</td></tr>
-            <tr><th scope="row"><span class="n">5</span><a href="#send-later">Buy online, we send it on a date you choose</a></th><td>A text, an email, or both, from us</td><td>The morning of the day you pick, up to a year ahead</td></tr>
-        </tbody>
-    </table>
-</section>
-
-<div class="gc-options">
+    <p class="gc-ways-intro">Tap the one you want to see the steps.</p>
 
 <!-- ===== 1. IN PERSON ===== -->
-<section class="gc-option" id="in-person">
+<details class="gc-option" id="in-person">
+    <summary>
+        <span class="n">1</span>
+        <span class="gc-sum"><h3>Buy one in person</h3><span class="gc-meta">A physical card from our front desk. Takes a free 10-minute appointment.</span></span>
+    </summary>
     <div class="gc-option-inner">
         <div class="gc-about">
-            <span class="num">Option 1</span>
-            <h2>Buy one in person</h2>
             <p>We're open by appointment only, so book a free 10-minute retail appointment first. It saves you a time to come in and shop.</p>
             <a href="https://mycalendoula.com/amber-and-sage-spa/book/?serviceId=60" onclick="return !window.BookingWidget;" class="lp-btn menu-btn" data-category="18">Book a Retail Appointment</a>
         </div>
@@ -689,14 +671,16 @@
             </div>
         </div>
     </div>
-</section>
+</details>
 
 <!-- ===== 2. PICK UP 24/7 ===== -->
-<section class="gc-option" id="pick-up">
+<details class="gc-option" id="pick-up">
+    <summary>
+        <span class="n">2</span>
+        <span class="gc-sum"><h3>Buy online, pick up a card at our door</h3><span class="gc-meta">A physical card you fill in by hand. Ready any time, 24/7.</span></span>
+    </summary>
     <div class="gc-option-inner">
         <div class="gc-about">
-            <span class="num">Option 2</span>
-            <h2>Buy online, pick up a card at our door</h2>
             <p>Pay online, then take a blank card from the gift card box on our front window and fill it in. It's outside, so you can stop by 24/7, even when we're closed.</p>
             <a href="https://mycalendoula.com/amber-and-sage-spa/giftcards/" onclick="return !window.BookingWidget;" data-gift-card class="lp-btn">Buy a Gift Card Online</a>
             <p class="more"><a href="https://www.google.com/maps/search/?api=1&amp;query=Amber+%26+Sage+Spa+1202+Hixson+Pike+Chattanooga+TN+37405" target="_blank" rel="noopener">Get directions to the box</a></p>
@@ -760,14 +744,16 @@
             </div>
         </div>
     </div>
-</section>
+</details>
 
 <!-- ===== 3. PRINT OR FORWARD ===== -->
-<section class="gc-option" id="print-or-forward">
+<details class="gc-option" id="print-or-forward">
+    <summary>
+        <span class="n">3</span>
+        <span class="gc-sum"><h3>Buy online, print or forward it yourself</h3><span class="gc-meta">A PDF, on paper or on their phone. Ready right away.</span></span>
+    </summary>
     <div class="gc-option-inner">
         <div class="gc-about">
-            <span class="num">Option 3</span>
-            <h2>Buy online, print or forward it yourself</h2>
             <p>We send the gift card to you, with a PDF you can print and tuck into a card, or forward whenever the moment is right.</p>
             <a href="https://mycalendoula.com/amber-and-sage-spa/giftcards/" onclick="return !window.BookingWidget;" data-gift-card class="lp-btn">Buy a Gift Card Online</a>
         </div>
@@ -812,14 +798,16 @@
             </div>
         </div>
     </div>
-</section>
+</details>
 
 <!-- ===== 4. SEND NOW ===== -->
-<section class="gc-option" id="send-now">
+<details class="gc-option" id="send-now">
+    <summary>
+        <span class="n">4</span>
+        <span class="gc-sum"><h3>Buy online, we send it now</h3><span class="gc-meta">A text, an email, or both, from us. Arrives right away.</span></span>
+    </summary>
     <div class="gc-option-inner">
         <div class="gc-about">
-            <span class="num">Option 4</span>
-            <h2>Buy online, we send it now</h2>
             <p>We text or email the gift card straight to them as soon as you've paid. It's the quickest choice when the birthday is today.</p>
             <a href="https://mycalendoula.com/amber-and-sage-spa/giftcards/" onclick="return !window.BookingWidget;" data-gift-card class="lp-btn">Send a Gift Card Now</a>
         </div>
@@ -864,14 +852,16 @@
             </div>
         </div>
     </div>
-</section>
+</details>
 
 <!-- ===== 5. SEND LATER ===== -->
-<section class="gc-option" id="send-later">
+<details class="gc-option" id="send-later">
+    <summary>
+        <span class="n">5</span>
+        <span class="gc-sum"><h3>Buy online, we send it on a date you choose</h3><span class="gc-meta">A text, an email, or both, from us. Arrives on the day you pick.</span></span>
+    </summary>
     <div class="gc-option-inner">
         <div class="gc-about">
-            <span class="num">Option 5</span>
-            <h2>Buy online, we send it on a date you choose</h2>
             <p>Buy it today and we'll text or email it on the day itself. Good for birthdays, anniversaries, and holidays you'd rather not leave to the last minute.</p>
             <a href="https://mycalendoula.com/amber-and-sage-spa/giftcards/" onclick="return !window.BookingWidget;" data-gift-card class="lp-btn">Schedule a Gift Card</a>
         </div>
@@ -914,9 +904,9 @@
             </div>
         </div>
     </div>
-</section>
+</details>
 
-</div>
+</section>
 
 <section class="lp-section lp-faq">
     <h2 style="margin-top:0;">Gift card questions</h2>
@@ -989,6 +979,19 @@
     </div>
 </footer>
 
+    <script>
+        // A link to one of the five ways (from this page or any other) opens it.
+        function openWay() {
+            var el = location.hash && document.getElementById(location.hash.slice(1));
+            if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+        }
+        window.addEventListener('hashchange', openWay);
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest('a[href^="#"]');
+            if (a && a.getAttribute('href') === location.hash) openWay();
+        });
+        openWay();
+    </script>
     <script src="https://mycalendoula.com/amber-and-sage-spa/widget.js"></script>
 </body>
 </html>
