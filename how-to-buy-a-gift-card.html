@@ -174,6 +174,22 @@
             color: #1F3A6E;
         }
         .gc-typed span { font-family: 'Montserrat', sans-serif; font-size: 1.75cqw; font-weight: 500; line-height: 1.35; color: var(--charcoal); }
+        /* ----- Examples of the text and email ----- */
+        .gc-examples-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+        .gc-examples .gc-ex-label { margin: 0 0 8px; font-size: 0.86rem; font-weight: 600; color: var(--charcoal); }
+        .gc-examples mark { padding: 1px 3px; background: #FFE08A; color: inherit; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+        .gc-text { padding: 12px 15px; background: #E9E9EB; border-radius: 18px 18px 18px 5px; }
+        .gc-text p { font-size: 0.9rem; line-height: 1.5; color: #1c1c1e; }
+        .gc-text-link { color: #0a58ca; text-decoration: underline; overflow-wrap: anywhere; }
+        .gc-mail { max-width: 400px; background: #fff; border: 1px solid #DCD5C9; border-radius: 10px; overflow: hidden; }
+        .gc-mail p { font-size: 0.84rem; line-height: 1.55; color: #3c3c3c; }
+        .gc-mail .gc-mail-subject { padding: 10px 14px; border-bottom: 1px solid var(--cream-dark); font-size: 0.8rem; }
+        .gc-mail-body { display: grid; gap: 10px; padding: 16px 14px 18px; text-align: center; }
+        .gc-mail .gc-mail-title { font-size: 1rem; font-weight: 600; color: #222; }
+        .gc-mail .gc-mail-amount { font-size: 1.3rem; font-weight: 700; line-height: 1.1; color: #222; }
+        .gc-mail mark { font-style: italic; }
+        .gc-mail-btn { display: inline-block; padding: 10px 16px; background: #2F7D4F; color: #fff; border-radius: 6px; font-weight: 600; }
+
         .gc-photo { position: relative; }
         .gc-photo img { display: block; width: 100%; height: auto; border-radius: 8px; }
         .gc-ring {
@@ -206,6 +222,7 @@
             .gc-steps > li { padding-left: 50px; }
             .gc-note { margin-left: 0; }
             /* full width on phones, sitting over the line that joins the steps */
+            .gc-examples-grid { grid-template-columns: minmax(0, 1fr); }
             .gc-sample { margin-left: -50px; position: relative; z-index: 1; background: var(--warm-white); }
         }
     </style>
@@ -215,9 +232,24 @@
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://amberandsagespa.com/" },
-            { "@type": "ListItem", "position": 2, "name": "Gift Cards", "item": "https://amberandsagespa.com/gift-cards-chattanooga.html" },
-            { "@type": "ListItem", "position": 3, "name": "How to Buy a Gift Card", "item": "https://amberandsagespa.com/how-to-buy-a-gift-card.html" }
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://amberandsagespa.com/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Gift Cards",
+                "item": "https://amberandsagespa.com/gift-cards-chattanooga.html"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "How to Buy a Gift Card",
+                "item": "https://amberandsagespa.com/how-to-buy-a-gift-card.html"
+            }
         ]
     }
     </script>
@@ -255,7 +287,15 @@
                 "name": "Can I print a gift card at home?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Have the gift card emailed to you, then open the attached PDF and print it on regular paper or cardstock. It's already filled in, and it's an exact copy of the physical gift cards we provide."
+                    "text": "Yes. Have the gift card emailed to you, open it from the email, and print the PDF on regular paper or cardstock. The PDF is already filled in, and it's an exact copy of the physical gift cards we provide."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Where does my gift message show up?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "In the text or email they receive, and on the web page for their gift card. It isn't on the printable PDF, so if you print the gift card yourself, write your note by hand."
                 }
             },
             {
@@ -436,7 +476,7 @@
                 "@type": "HowTo",
                 "@id": "https://amberandsagespa.com/how-to-buy-a-gift-card.html#print-or-forward",
                 "name": "How to buy a gift card online and print or forward it",
-                "description": "We email the gift card to you with a PDF attached. The PDF is an exact copy of the physical gift cards we provide, already filled in for you. Print it and hand it over, or forward it whenever the moment is right.",
+                "description": "We email the gift card to you, with a button to view or print it. The printable PDF is an exact copy of the physical gift cards we provide, already filled in for you. Print it and hand it over, or forward it whenever the moment is right.",
                 "step": [
                     {
                         "@type": "HowToStep",
@@ -470,14 +510,21 @@
                         "@type": "HowToStep",
                         "position": 5,
                         "name": "Open the gift card",
-                        "text": "Tap View / Download Gift Card on the confirmation screen, or open the email we just sent you. The attached PDF is already filled in with both names, the amount, the date, and the card number.",
+                        "text": "Tap View / Download Gift Card on the confirmation screen, or View or print your gift card in the email we just sent you.",
                         "url": "https://amberandsagespa.com/how-to-buy-a-gift-card.html#print-or-forward"
                     },
                     {
                         "@type": "HowToStep",
                         "position": 6,
+                        "name": "Download the PDF",
+                        "text": "On the page that opens, tap Print or download gift card. The PDF is already filled in with both names, the amount, the date, and the card number.",
+                        "url": "https://amberandsagespa.com/how-to-buy-a-gift-card.html#print-or-forward"
+                    },
+                    {
+                        "@type": "HowToStep",
+                        "position": 7,
                         "name": "Print it or forward it",
-                        "text": "To print: open the PDF and print it on regular paper or cardstock. To forward: send them the email, or save the PDF and text it to them.",
+                        "text": "To print: use regular paper or cardstock. Your gift message isn't on the PDF, so write your note by hand. To forward: send them the email, which includes your message, or text them the PDF.",
                         "url": "https://amberandsagespa.com/how-to-buy-a-gift-card.html#print-or-forward"
                     }
                 ]
@@ -520,7 +567,7 @@
                         "@type": "HowToStep",
                         "position": 5,
                         "name": "Add a gift message",
-                        "text": "It's optional, and they'll see it with the gift card.",
+                        "text": "It's optional. They'll see it in the text or email, right with the gift card.",
                         "url": "https://amberandsagespa.com/how-to-buy-a-gift-card.html#send-now"
                     },
                     {
@@ -570,7 +617,7 @@
                         "@type": "HowToStep",
                         "position": 5,
                         "name": "Add a gift message",
-                        "text": "It's optional, and they'll see it with the gift card.",
+                        "text": "It's optional. They'll see it in the text or email, right with the gift card.",
                         "url": "https://amberandsagespa.com/how-to-buy-a-gift-card.html#send-later"
                     },
                     {
@@ -755,7 +802,7 @@
     </summary>
     <div class="gc-option-inner">
         <div class="gc-about">
-            <p>We email the gift card to you with a PDF attached. The PDF is an exact copy of the physical gift cards we provide, already filled in for you. Print it and hand it over, or forward it whenever the moment is right.</p>
+            <p>We email the gift card to you, with a button to view or print it. The printable PDF is an exact copy of the physical gift cards we provide, already filled in for you. Print it and hand it over, or forward it whenever the moment is right.</p>
             <a href="https://mycalendoula.com/amber-and-sage-spa/giftcards/" onclick="return !window.BookingWidget;" data-gift-card class="lp-btn">Buy a Gift Card Online</a>
         </div>
         <div>
@@ -787,7 +834,35 @@
                 </li>
                 <li>
                     <strong>Open the gift card</strong>
-                    <p>Tap <b>View / Download Gift Card</b> on the confirmation screen, or open the email we just sent you. The attached PDF is already filled in with both names, the amount, the date, and the card number.</p>
+                    <p>Tap <b>View / Download Gift Card</b> on the confirmation screen, or <b>View or print your gift card</b> in the email we just sent you.</p>
+                    <figure class="gc-sample gc-examples">
+                        <div data-nosnippet>
+                            <p class="gc-ex-label">The email you get</p>
+                        <div class="gc-mail">
+                            <p class="gc-mail-subject"><b>Subject:</b> Your gift card from Amber and Sage Spa</p>
+                            <div class="gc-mail-body">
+                                <p class="gc-mail-title">Your gift card from Amber and Sage Spa</p>
+                                <div class="gc-sample-card gc-typed">
+                                    <img src="assets/img/webp/printed-gift-card.webp" width="1200" height="494" loading="lazy" alt="">
+                                    <span style="top:34%;" aria-hidden="true">Jamie Smith</span>
+                                    <span style="top:40.6%;" aria-hidden="true">Alex Smith</span>
+                                    <span style="top:47.1%;" aria-hidden="true">$100.00</span>
+                                    <span style="top:53.6%;" aria-hidden="true">December 20, 2026</span>
+                                    <span style="top:60.1%;" aria-hidden="true">123456</span>
+                                </div>
+                                <p class="gc-mail-amount">$100.00</p>
+                                <p>Card number <b>123456</b><br>From Alex Smith &middot; December 20, 2026</p>
+                                <p><mark>&ldquo;Happy birthday! Enjoy a day off.&rdquo;</mark></p>
+                                <p><span class="gc-mail-btn">View or print your gift card</span></p>
+                            </div>
+                        </div>
+                        </div>
+                        <figcaption>An example. Your gift message is highlighted.</figcaption>
+                    </figure>
+                </li>
+                <li>
+                    <strong>Download the PDF</strong>
+                    <p>On the page that opens, tap <b>Print or download gift card</b>. The PDF is already filled in with both names, the amount, the date, and the card number.</p>
                     <figure class="gc-sample">
                         <div class="gc-sample-card gc-typed">
                             <img src="assets/img/webp/printed-gift-card.webp" width="1200" height="494" loading="lazy" alt="Example of the gift card PDF, already filled in with the To and From names, the amount, the purchase date, and the card number.">
@@ -802,7 +877,7 @@
                 </li>
                 <li>
                     <strong>Print it or forward it</strong>
-                    <p><b>To print:</b> open the PDF and print it on regular paper or cardstock. <b>To forward:</b> send them the email, or save the PDF and text it to them.</p>
+                    <p><b>To print:</b> use regular paper or cardstock. Your gift message isn't on the PDF, so write your note by hand. <b>To forward:</b> send them the email, which includes your message, or text them the PDF.</p>
                 </li>
             </ol>
             <div class="gc-note">
@@ -852,7 +927,39 @@
                 </li>
                 <li>
                     <strong>Add a gift message</strong>
-                    <p>It's optional, and they'll see it with the gift card.</p>
+                    <p>It's optional. They'll see it in the text or email, right with the gift card.</p>
+                    <figure class="gc-sample gc-examples">
+                        <div class="gc-examples-grid" data-nosnippet>
+                            <div>
+                                <p class="gc-ex-label">The text</p>
+                        <div class="gc-text">
+                            <p>Jamie, Alex sent you a $100.00 gift card to Amber and Sage Spa! <mark>&ldquo;Happy birthday! Enjoy a day off.&rdquo;</mark> See your card: <span class="gc-text-link">mycalendoula.com/amber-and-sage-spa/gift-card/&hellip;</span></p>
+                        </div>
+                            </div>
+                            <div>
+                                <p class="gc-ex-label">The email</p>
+                        <div class="gc-mail">
+                            <p class="gc-mail-subject"><b>Subject:</b> Your gift card from Amber and Sage Spa</p>
+                            <div class="gc-mail-body">
+                                <p class="gc-mail-title">Your gift card from Amber and Sage Spa</p>
+                                <div class="gc-sample-card gc-typed">
+                                    <img src="assets/img/webp/printed-gift-card.webp" width="1200" height="494" loading="lazy" alt="">
+                                    <span style="top:34%;" aria-hidden="true">Jamie Smith</span>
+                                    <span style="top:40.6%;" aria-hidden="true">Alex Smith</span>
+                                    <span style="top:47.1%;" aria-hidden="true">$100.00</span>
+                                    <span style="top:53.6%;" aria-hidden="true">December 20, 2026</span>
+                                    <span style="top:60.1%;" aria-hidden="true">123456</span>
+                                </div>
+                                <p class="gc-mail-amount">$100.00</p>
+                                <p>Card number <b>123456</b><br>From Alex Smith &middot; December 20, 2026</p>
+                                <p><mark>&ldquo;Happy birthday! Enjoy a day off.&rdquo;</mark></p>
+                                <p><span class="gc-mail-btn">View or print your gift card</span></p>
+                            </div>
+                        </div>
+                            </div>
+                        </div>
+                        <figcaption>Examples, with your gift message highlighted. The link or button opens their gift card, where they can print or download it.</figcaption>
+                    </figure>
                 </li>
                 <li>
                     <strong>Pay, and it's on its way</strong>
@@ -904,7 +1011,39 @@
                 </li>
                 <li>
                     <strong>Add a gift message</strong>
-                    <p>It's optional, and they'll see it with the gift card.</p>
+                    <p>It's optional. They'll see it in the text or email, right with the gift card.</p>
+                    <figure class="gc-sample gc-examples">
+                        <div class="gc-examples-grid" data-nosnippet>
+                            <div>
+                                <p class="gc-ex-label">The text</p>
+                        <div class="gc-text">
+                            <p>Jamie, Alex sent you a $100.00 gift card to Amber and Sage Spa! <mark>&ldquo;Happy birthday! Enjoy a day off.&rdquo;</mark> See your card: <span class="gc-text-link">mycalendoula.com/amber-and-sage-spa/gift-card/&hellip;</span></p>
+                        </div>
+                            </div>
+                            <div>
+                                <p class="gc-ex-label">The email</p>
+                        <div class="gc-mail">
+                            <p class="gc-mail-subject"><b>Subject:</b> Your gift card from Amber and Sage Spa</p>
+                            <div class="gc-mail-body">
+                                <p class="gc-mail-title">Your gift card from Amber and Sage Spa</p>
+                                <div class="gc-sample-card gc-typed">
+                                    <img src="assets/img/webp/printed-gift-card.webp" width="1200" height="494" loading="lazy" alt="">
+                                    <span style="top:34%;" aria-hidden="true">Jamie Smith</span>
+                                    <span style="top:40.6%;" aria-hidden="true">Alex Smith</span>
+                                    <span style="top:47.1%;" aria-hidden="true">$100.00</span>
+                                    <span style="top:53.6%;" aria-hidden="true">December 20, 2026</span>
+                                    <span style="top:60.1%;" aria-hidden="true">123456</span>
+                                </div>
+                                <p class="gc-mail-amount">$100.00</p>
+                                <p>Card number <b>123456</b><br>From Alex Smith &middot; December 20, 2026</p>
+                                <p><mark>&ldquo;Happy birthday! Enjoy a day off.&rdquo;</mark></p>
+                                <p><span class="gc-mail-btn">View or print your gift card</span></p>
+                            </div>
+                        </div>
+                            </div>
+                        </div>
+                        <figcaption>Examples, with your gift message highlighted. The link or button opens their gift card, where they can print or download it.</figcaption>
+                    </figure>
                 </li>
                 <li>
                     <strong>Pay today, we'll send it then</strong>
@@ -937,7 +1076,11 @@
     </details>
     <details>
         <summary>Can I print a gift card at home?</summary>
-        <p>Yes. Have the gift card emailed to you, then open the attached PDF and print it on regular paper or cardstock. It's already filled in, and it's an exact copy of the physical gift cards we provide. <a href="#print-or-forward">See the steps.</a></p>
+        <p>Yes. Have the gift card emailed to you, open it from the email, and print the PDF on regular paper or cardstock. The PDF is already filled in, and it's an exact copy of the physical gift cards we provide. <a href="#print-or-forward">See the steps.</a></p>
+    </details>
+    <details>
+        <summary>Where does my gift message show up?</summary>
+        <p>In the text or email they receive, and on the web page for their gift card. It isn't on the printable PDF, so if you print the gift card yourself, write your note by hand.</p>
     </details>
     <details>
         <summary>How does someone use their gift card?</summary>
