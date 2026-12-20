@@ -5515,7 +5515,7 @@ Buy an Amber & Sage Spa gift card online, and we'll text or email it right away 
 | --- | --- | --- |
 | 1. Buy one in person | A physical card from our front desk | At the appointment time you book |
 | 2. Buy online, pick up a card at our door | A physical card you fill in by hand | Any time, 24/7 |
-| 3. Buy online, print or forward it yourself | A PDF, on paper or on their phone | Right away |
+| 3. Buy online, print or forward it yourself | A filled-in PDF of our gift card, to print or forward | Right away |
 | 4. Buy online, we send it now | A text, an email, or both, from us | Right away |
 | 5. Buy online, we send it on a date you choose | A text, an email, or both, from us | The morning of the day you pick, up to a year ahead |
 
@@ -5548,13 +5548,13 @@ Pay online, then take a blank card from the gift card box on our front window an
 
 ## Option 3: Buy online, print or forward it yourself
 
-We send the gift card to you, with a PDF you can print and tuck into a card, or forward whenever the moment is right.
+We email the gift card to you with a PDF attached. The PDF is an exact copy of the physical gift cards we provide, already filled in for you. Print it and hand it over, or forward it whenever the moment is right.
 
 1. **Choose an amount.** Tap **Buy a Gift Card Online** and enter an amount, or pick a special offer if one is showing. You can also choose a service and we'll fill in its price.
 2. **Enter your details.** Start with your phone number, then your name and email. Check the email address, because that's where the gift card goes.
 3. **Put their name on it.** Turn on **This is a gift** and enter their name, which appears on the card. Choose **I'll give it to them**, and add a gift message if you'd like one.
 4. **Pay.** Tap **Continue to payment**, enter your card, and tap **Buy Gift Card**.
-5. **Open the gift card.** Tap **View / Download Gift Card** on the confirmation screen, or open the email we just sent you.
+5. **Open the gift card.** Tap **View / Download Gift Card** on the confirmation screen, or open the email we just sent you. The attached PDF is already filled in with both names, the amount, the date, and the card number.
 6. **Print it or forward it.** **To print:** open the PDF and print it on regular paper or cardstock. **To forward:** send them the email, or save the PDF and text it to them.
 
 **Want it texted to you as well?** In step 3, choose **Text it to them** and enter your own mobile number instead of theirs. You'll get the text, plus your copy by email.
@@ -5601,7 +5601,7 @@ Yes. At checkout, choose to text or email it, then pick any day from tomorrow up
 
 **Q: Can I print a gift card at home?**
 
-Yes. Have the gift card emailed to you, then open the PDF and print it on regular paper or cardstock. [See the steps.](https://amberandsagespa.com/how-to-buy-a-gift-card.html#print-or-forward)
+Yes. Have the gift card emailed to you, then open the attached PDF and print it on regular paper or cardstock. It's already filled in, and it's an exact copy of the physical gift cards we provide. [See the steps.](https://amberandsagespa.com/how-to-buy-a-gift-card.html#print-or-forward)
 
 **Q: How does someone use their gift card?**
 
