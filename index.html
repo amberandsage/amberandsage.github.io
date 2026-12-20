@@ -258,7 +258,7 @@
                     "name": "Does Amber & Sage Spa offer gift cards?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Absolutely! Digital gift cards are available in any amount and are delivered instantly via email."
+                        "text": "Absolutely! Buy one online in any amount and we'll text or email it right away or on a date you choose. You can also print it yourself, pick up a printed card at our door 24/7, or buy one in person."
                     }
                 }
             ]
@@ -359,6 +359,8 @@
                 transition: border-color 0.3s;
             }
             .as-announcement a:hover { border-color: #fff; }
+            .as-announcement a.as-howto-gift { padding: 11px 28px; border: none; }
+            .as-howto-gift .fa-gift { margin-right: 8px; }
 
             /* ===== NAVIGATION ===== */
             .as-nav {
@@ -2378,6 +2380,8 @@
             .asm-gift p { flex: 1; font-size: 0.78rem; color: var(--warm-gray); line-height: 1.4; }
             .asm-gift strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; line-height: 1.2; color: var(--charcoal); margin-bottom: 2px; }
             .asm-gift .as-btn-primary { padding: 12px 14px; font-size: 0.62rem; letter-spacing: 1.5px; background: var(--terracotta); border-color: var(--terracotta); white-space: nowrap; flex: none; }
+            .asm-gift { flex-wrap: wrap; }
+            .asm-gift-more { flex: 1 0 100%; padding: 12px 10px; border: 1.5px solid var(--sage-deep); text-align: center; font-size: 0.9rem; font-weight: 500; color: var(--sage-deep); text-decoration: none; }
             .asm-info {
                 margin-top: 28px; text-align: center;
                 font-size: 0.8rem; color: var(--warm-gray); line-height: 1.9;
@@ -2469,6 +2473,7 @@
                         <i class="fas fa-gift"></i>
                         <p><strong>Holiday Gift Cards</strong>Any amount, sent now or on a date you choose, by text or email.</p>
                         <button type="button" class="as-btn-primary" data-gift-card><span>Send one</span></button>
+                        <a class="asm-gift-more" href="how-to-buy-a-gift-card.html">How to buy a gift card &rarr;</a>
                     </div>
                 </div>
             </div>
@@ -2603,7 +2608,8 @@
         </div>
 
         <div class="as-announcement">
-            <button class="as-nav-cta menu-btn"><span>Click Here to Full Our Full Menu & Prices</span></button>
+            <button class="as-nav-cta menu-btn"><span>View Our Full Menu &amp; Prices</span></button>
+            <a class="as-nav-cta-inverse as-howto-gift" href="how-to-buy-a-gift-card.html"><span><i class="fas fa-gift"></i> How to Buy a Gift Card</span></a>
         </div>
 
         <!-- ===== HERO ===== -->
@@ -2867,6 +2873,7 @@
                 <h2>Give the Gift of <em>Stillness</em></h2>
                 <p>Amber & Sage gift cards are available in any amount. The most thoughtful way to show someone you care about their wellbeing.</p>
                 <a href="#" onclick="return false;" class="as-btn-primary" data-gift-card><span>Shop Gift Cards</span></a>
+                <p style="margin: 22px 0 0;"><a href="how-to-buy-a-gift-card.html" style="color: inherit; text-decoration: underline; text-underline-offset: 4px;">How to buy a gift card</a></p>
             </div>
         </div>
 
@@ -3241,7 +3248,7 @@
                             <span class="as-faq-icon"><i class="fas fa-plus"></i></span>
                         </button>
                         <div class="as-faq-answer">
-                            <p>Absolutely! Digital gift cards are available in any amount and are delivered instantly via email. They make the perfect gift for birthdays, holidays, or just because. <a data-gift-card href="#" onclick="return false;" style="color: var(--sage-deep); font-weight: 500; text-decoration: underline; text-underline-offset: 3px;">Shop gift cards here</a>.</p>
+                            <p>Absolutely! Buy one online in any amount and we'll text or email it right away or on a date you choose. You can also print it yourself, pick up a printed card at our door 24/7, or buy one in person. <a data-gift-card href="#" onclick="return false;" style="color: var(--sage-deep); font-weight: 500; text-decoration: underline; text-underline-offset: 3px;">Shop gift cards here</a>, or <a href="how-to-buy-a-gift-card.html" style="color: var(--sage-deep); font-weight: 500; text-decoration: underline; text-underline-offset: 3px;">see how to buy one, step by step</a>.</p>
                         </div>
                     </li>
                 </ul>
