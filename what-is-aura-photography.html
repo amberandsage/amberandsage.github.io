@@ -57,6 +57,22 @@
         .ac-indigo { background: #C9C5DB; }
         .ac-violet { background: #DDCCDE; }
         .ac-white  { background: #F1ECE3; }
+        .aura-local {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            background: var(--sage-pale);
+            border-radius: 12px;
+            padding: 26px;
+            margin: 34px 0;
+        }
+        .aura-local img { flex: 0 0 280px; width: 280px; height: auto; border-radius: 10px; }
+        .aura-local h2 { margin: 0 0 10px; }
+        .aura-local-more { margin: 16px 0 0; }
+        @media (max-width: 640px) {
+            .aura-local { flex-direction: column; text-align: center; padding: 24px 20px; }
+            .aura-local img { flex-basis: auto; width: 100%; max-width: 320px; }
+        }
     </style>
 
     <script type="application/ld+json">
@@ -72,7 +88,7 @@
             "logo": { "@type": "ImageObject", "url": "https://amberandsagespa.com/assets/img/as_logo.png" }
         },
         "datePublished": "2026-05-22",
-        "dateModified": "2026-11-20",
+        "dateModified": "2026-12-25",
         "mainEntityOfPage": "https://amberandsagespa.com/what-is-aura-photography.html",
         "image": "https://amberandsagespa.com/assets/img/webp/kayla-aura.webp",
         "about": { "@type": "Thing", "name": "Aura Photography" }
@@ -159,7 +175,7 @@
             <li><a href="https://amberandsagespa.com/#team">Team</a></li>
             <li><a href="https://amberandsagespa.com/#reviews">Reviews</a></li>
             <li><a href="https://amberandsagespa.com/#location">Find Us</a></li>
-            <li><a href="https://mycalendoula.com/amber-and-sage-spa/book/" onclick="return !window.BookingWidget;" class="lp-nav-cta book-btn" data-category="13">Book Aura Session</a></li>
+            <li><a href="https://mycalendoula.com/amber-and-sage-spa/book/" onclick="if(window.BookingWidget){BookingWidget.open({serviceId:32});return false;}" class="lp-nav-cta">Book Aura Session</a></li>
         </ul>
     </div>
 </nav>
@@ -180,7 +196,7 @@
         <h1>What is <em>Aura Photography?</em></h1>
         <div class="lp-line"></div>
         <p>The 50-year story of how we started photographing energy fields &mdash; from 1970s biofeedback experiments to today's AuraCloud 3D Pro &mdash; explained without the woo and without the dismissiveness.</p>
-        <a href="https://mycalendoula.com/amber-and-sage-spa/book/" onclick="return !window.BookingWidget;" class="lp-btn book-btn" data-category="13">Book a Session</a>
+        <a href="https://mycalendoula.com/amber-and-sage-spa/book/" onclick="if(window.BookingWidget){BookingWidget.open({serviceId:32});return false;}" class="lp-btn">Book a Session</a>
         <a href="#how-it-works" class="lp-btn lp-btn-ghost">How It Works</a>
     </div>
 </header>
@@ -188,6 +204,16 @@
 <section class="lp-section">
     <h2>The Short Answer</h2>
     <p>Aura photography is the practice of capturing a visual representation of a person's bioenergetic field &mdash; commonly called their "aura" &mdash; using biofeedback sensors combined with a camera. The person being photographed rests one hand on a sensor plate that measures several physiological inputs (galvanic skin response, temperature, electrical conductivity). A camera captures their portrait. Software then composites a layered color visualization around the photograph, based on the biofeedback data and established color-meaning frameworks rooted in chakra traditions and color psychology.</p>
+
+    <div class="aura-local">
+        <img src="assets/img/webp/kayla-aura.webp" alt="Aura photograph taken at Amber &amp; Sage Spa in Chattanooga" width="1432" height="905">
+        <div>
+            <h2>Get Your Aura Photo in Chattanooga</h2>
+            <p>Sit for your own portrait at Amber &amp; Sage Spa, 1202 Hixson Pike. It takes about 15 minutes, and you go home with your printed aura photograph, a color guide, and a walkthrough of what your image shows.</p>
+            <a href="https://mycalendoula.com/amber-and-sage-spa/book/" onclick="if(window.BookingWidget){BookingWidget.open({serviceId:32});return false;}" class="lp-btn">Book Your Aura Photo</a>
+            <p class="aura-local-more"><a href="aura-photography-chattanooga.html">See what's included</a></p>
+        </div>
+    </div>
 
     <p>The technology has existed since the early 1970s. The interpretive framework that maps colors to emotional, physical, and spiritual states is much older &mdash; drawn from yogic chakra systems, color psychology, and intuitive traditions across multiple cultures. Modern aura imaging brings these two threads together into a single experience that's part biofeedback session, part portrait sitting, part meditation.</p>
 
@@ -273,7 +299,7 @@
         <h3>What you take home</h3>
         <p>A printed photograph. A color reference card. Often a personalized written report if you've chosen that option. And usually a slightly altered sense of yourself &mdash; not in a dramatic way, but in the way any good portrait of yourself shifts how you see yourself for a few days afterward.</p>
 
-        <p style="text-align:center; margin-top: 36px;"><a href="aura-photography-chattanooga.html" class="lp-btn">Book Your Aura Session</a></p>
+        <p style="text-align:center; margin-top: 36px;"><a href="https://mycalendoula.com/amber-and-sage-spa/book/" onclick="if(window.BookingWidget){BookingWidget.open({serviceId:32});return false;}" class="lp-btn">Book Your Aura Session</a></p>
     </div>
 </section>
 
@@ -321,10 +347,10 @@
 <section class="lp-cta-banner">
     <h2>See It for Yourself</h2>
     <p>Book your AuraCloud 3D Pro session at Amber &amp; Sage. Basic portrait or full reading &mdash; both include the printed image.</p>
-    <a href="https://mycalendoula.com/amber-and-sage-spa/book/" onclick="return !window.BookingWidget;" class="lp-btn book-btn" data-category="13">Book Your Aura Session</a>
+    <a href="https://mycalendoula.com/amber-and-sage-spa/book/" onclick="if(window.BookingWidget){BookingWidget.open({serviceId:32});return false;}" class="lp-btn">Book Your Aura Session</a>
 </section>
 
-<div class="lp-updated">Last updated: November 20, 2026</div>
+<div class="lp-updated">Last updated: December 25, 2026</div>
 
 <footer class="lp-footer">
     <div>&copy; 2026 Amber &amp; Sage Spa &middot; 1202 Hixson Pike, Chattanooga, TN 37405</div>
